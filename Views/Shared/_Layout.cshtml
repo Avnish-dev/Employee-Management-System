@@ -1,0 +1,232 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>@ViewBag.Title - Employee Management System</title>
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        body {
+            background: #f4f7fc;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #263247;
+            margin: 0;
+        }
+
+        /* NAVBAR */
+
+        .custom-navbar {
+            background: linear-gradient(110deg, #172554, #1e3a8a);
+            padding: 15px 0;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.15);
+        }
+
+        .custom-brand {
+            color: white !important;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            text-decoration: none !important;
+        }
+
+        .brand-icon {
+            display: inline-flex;
+            width: 36px;
+            height: 36px;
+            background: #3b82f6;
+            border-radius: 9px;
+            justify-content: center;
+            align-items: center;
+            margin-right: 9px;
+            font-size: 17px;
+        }
+
+        .custom-nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+        }
+
+            .custom-nav a {
+                color: #cbd5e1 !important;
+                text-decoration: none !important;
+                padding: 10px 16px;
+                border-radius: 7px;
+                font-size: 14px;
+                font-weight: 500;
+                transition: 0.3s;
+            }
+
+                .custom-nav a:hover {
+                    color: white !important;
+                    background: rgba(255,255,255,0.12);
+                }
+
+            .custom-nav .nav-highlight {
+                background: #3b82f6;
+                color: white !important;
+            }
+
+                .custom-nav .nav-highlight:hover {
+                    background: #2563eb;
+                }
+
+        .navbar-toggler {
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .navbar-toggler-icon {
+            filter: brightness(0) invert(1);
+        }
+
+        /* MAIN CONTENT */
+
+        .body-content {
+            min-height: calc(100vh - 155px);
+            padding-top: 15px;
+            padding-bottom: 35px;
+        }
+
+        /* FOOTER */
+
+        .custom-footer {
+            border-top: 1px solid #e2e8f0;
+            padding: 20px 0;
+            color: #8491a5;
+            font-size: 13px;
+            text-align: center;
+            background: #fff;
+        }
+
+            .custom-footer p {
+                margin: 0;
+            }
+
+        @@media (max-width: 576px) {
+            .custom-navbar {
+                padding: 12px 0;
+            }
+
+            .custom-brand {
+                font-size: 17px;
+            }
+
+            .custom-nav {
+                margin-top: 15px;
+                align-items: stretch;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+                .custom-nav a {
+                    display: block;
+                }
+
+            .body-content {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-sm custom-navbar navbar-dark">
+
+        <div class="container">
+
+            @Html.ActionLink(
+                     "▦ Employee Management",
+                     "Index",
+                     "Home",
+                     new { area = "" },
+                     new { @class = "custom-brand" }
+                 )
+
+            <button type="button"
+                    class="navbar-toggler"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+
+                <div class="custom-nav">
+
+                    @Html.ActionLink(
+                             "Dashboard",
+                             "Index",
+                             "Home",
+                             new { area = "" },
+                             new { @class = "nav-highlight" }
+                         )
+
+                    @Html.ActionLink(
+                             "About",
+                             "About",
+                             "Home",
+                             new { area = "" },
+                             null
+                         )
+
+                    @Html.ActionLink(
+                             "Contact",
+                             "Contact",
+                             "Home",
+                             new { area = "" },
+                             null
+                         )
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- MAIN BODY -->
+
+    <div class="container body-content">
+
+        @RenderBody()
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer class="custom-footer">
+
+        <div class="container">
+
+            <p>
+                © @DateTime.Now.Year Employee Management System
+                | All Rights Reserved
+            </p>
+
+        </div>
+
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>

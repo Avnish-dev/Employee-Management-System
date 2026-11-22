@@ -1,0 +1,259 @@
+﻿
+@model IEnumerable<EmpCRUD.Models.ListofEmp>
+
+@{
+    ViewBag.Title = "Employee Dashboard";
+    var employees = Model == null
+        ? new List<EmpCRUD.Models.ListofEmp>()
+        : Model.ToList();
+
+    var totalEmployees = employees.Count;
+}
+
+<style>
+    .employee-dashboard {
+        padding: 15px 5px;
+        color: #263247;
+    }
+
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+        .dashboard-header h2 {
+            font-weight: 700;
+            font-size: 26px;
+            margin: 0 0 5px;
+            color: #172554;
+        }
+
+        .dashboard-header p {
+            color: #8491a5;
+            margin: 0;
+            font-size: 14px;
+        }
+
+    .btn-create {
+        background: #2563eb;
+        color: white !important;
+        padding: 10px 18px;
+        border-radius: 7px;
+        text-decoration: none !important;
+        font-weight: 600;
+    }
+
+        .btn-create:hover {
+            background: #1d4ed8;
+        }
+
+    .employee-count {
+        background: #eff6ff;
+        color: #2563eb;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-left: 10px;
+    }
+
+    .employee-panel {
+        background: white;
+        border: 1px solid #e5eaf2;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    }
+
+    .panel-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+    }
+
+        .panel-heading h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #172554;
+            margin: 0;
+        }
+
+    .employee-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .employee-table th {
+            background: #f5f7fb;
+            color: #64748b;
+            font-size: 13px;
+            padding: 14px 12px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .employee-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #edf0f5;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .employee-table tr:hover {
+            background: #f8faff;
+        }
+
+    .employee-id {
+        color: #2563eb !important;
+        font-weight: 700;
+    }
+
+    .action-btn {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 5px;
+        text-decoration: none !important;
+        font-size: 12px;
+        font-weight: 600;
+        margin: 2px;
+    }
+
+    .edit-btn {
+        color: #2563eb;
+        background: #eff6ff;
+    }
+
+    .details-btn {
+        color: #059669;
+        background: #ecfdf5;
+    }
+
+    .delete-btn {
+        color: #dc2626;
+        background: #fef2f2;
+    }
+
+    .empty-message {
+        text-align: center;
+        padding: 30px !important;
+        color: #94a3b8 !important;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    @@media(max-width: 576px) {
+        .dashboard-header {
+            align-items: flex-start;
+            gap: 15px;
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="employee-dashboard">
+
+    <div class="dashboard-header">
+
+        <div>
+            <h2>Employee Dashboard</h2>
+            <p>Manage and monitor your employees</p>
+        </div>
+
+        @Html.ActionLink("+ Add Employee", "Create", null,
+                 new { @class = "btn-create" })
+
+    </div>
+
+    <div class="employee-panel">
+
+        <div class="panel-heading">
+
+            <h3>Employee Records</h3>
+
+            <span class="employee-count">
+                Total Employees: @totalEmployees
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="employee-table">
+
+                <thead>
+                    <tr>
+                        <th>EMP ID</th>
+                        <th>EMPLOYEE NAME</th>
+                        <th>ADDRESS</th>
+                        <th>AGE</th>
+                        <th>SALARY</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (employees.Any())
+                    {
+                        foreach (var item in employees)
+                        {
+                            <tr>
+                                <td class="employee-id">
+                                    @Html.DisplayFor(m => item.EmpID)
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        @Html.DisplayFor(m => item.EmpName)
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    @Html.DisplayFor(m => item.EmpAddress)
+                                </td>
+
+                                <td>
+                                    @Html.DisplayFor(m => item.EmpAge)
+                                </td>
+
+                                <td>
+                                    ₹ @Convert.ToDecimal(item.EmpSalary).ToString("N2")
+                                </td>
+
+                                <td>
+                                    @Html.ActionLink("Edit", "Update",
+                                             new { id = item.EmpID },
+                                             new { @class = "action-btn edit-btn" })
+
+                                    @Html.ActionLink("Details", "Details",
+                                             new { id = item.EmpID },
+                                             new { @class = "action-btn details-btn" })
+
+                                    @Html.ActionLink("Delete", "Delete",
+                                             new { id = item.EmpID },
+                                             new { @class = "action-btn delete-btn" })
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                No employee records found.
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+</div>

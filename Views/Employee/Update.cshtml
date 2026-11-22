@@ -1,0 +1,188 @@
+﻿
+@model EmpCRUD.Models.ListofEmp
+
+@{
+    ViewBag.Title = "Update Employee";
+}
+
+<style>
+    .emp-page {
+        max-width: 850px;
+        margin: 25px auto;
+        color: #263247;
+    }
+
+    .emp-heading {
+        margin-bottom: 22px;
+    }
+
+        .emp-heading h2 {
+            color: #172554;
+            font-size: 27px;
+            font-weight: 700;
+            margin: 0 0 6px;
+        }
+
+        .emp-heading p {
+            color: #8491a5;
+            margin: 0;
+        }
+
+    .emp-card {
+        background: white;
+        border: 1px solid #e5eaf2;
+        border-radius: 12px;
+        padding: 28px;
+        box-shadow: 0 5px 20px rgba(15,23,42,.05);
+    }
+
+    .emp-card-title {
+        font-size: 19px;
+        color: #172554;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .emp-card-subtitle {
+        color: #8491a5;
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .emp-form-group {
+        margin-bottom: 20px;
+    }
+
+        .emp-form-group label {
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .emp-form-group .form-control {
+            height: 43px;
+            border: 1px solid #dce3ee;
+            border-radius: 7px;
+            box-shadow: none;
+            padding: 10px 13px;
+        }
+
+            .emp-form-group .form-control:focus {
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 3px rgba(59,130,246,.10);
+            }
+
+            .emp-form-group .form-control[readonly] {
+                background: #f1f5f9;
+                color: #64748b;
+            }
+
+    .emp-validation {
+        color: #dc2626;
+        font-size: 12px;
+    }
+
+    .emp-submit {
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        padding: 11px 23px;
+        font-weight: 600;
+    }
+
+        .emp-submit:hover {
+            background: #1d4ed8;
+            color: white;
+        }
+
+    .emp-back {
+        color: #475569;
+        text-decoration: none !important;
+        font-weight: 600;
+        margin-left: 12px;
+    }
+
+        .emp-back:hover {
+            color: #2563eb;
+        }
+
+    .emp-form-actions {
+        border-top: 1px solid #edf0f5;
+        padding-top: 20px;
+        margin-top: 10px;
+    }
+</style>
+
+<div class="emp-page">
+
+    <div class="emp-heading">
+        <h2>Edit Employee</h2>
+        <p>Update the employee information below.</p>
+    </div>
+
+    <div class="emp-card">
+
+        <div class="emp-card-title">Employee Information</div>
+        <div class="emp-card-subtitle">Modify the required details.</div>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            @Html.ValidationSummary(true, "", new { @class = "emp-validation" })
+
+
+            <div class="row">
+
+                <div class="col-md-6 emp-form-group">
+                    @Html.LabelFor(m => m.EmpID, "Employee ID")
+                    @Html.TextBoxFor(m => m.EmpID,
+                             new { @class = "form-control", @readonly = "readonly" })
+                </div>
+
+                <div class="col-md-6 emp-form-group">
+                    @Html.LabelFor(m => m.EmpName, "Employee Name")
+                    @Html.EditorFor(m => m.EmpName,
+                             new { htmlAttributes = new { @class = "form-control", placeholder = "Enter employee name" } })
+                    @Html.ValidationMessageFor(m => m.EmpName, "", new { @class = "emp-validation" })
+                </div>
+
+                <div class="col-md-6 emp-form-group">
+                    @Html.LabelFor(m => m.EmpAddress, "Address")
+                    @Html.EditorFor(m => m.EmpAddress,
+                             new { htmlAttributes = new { @class = "form-control", placeholder = "Enter address" } })
+                    @Html.ValidationMessageFor(m => m.EmpAddress, "", new { @class = "emp-validation" })
+                </div>
+
+                <div class="col-md-6 emp-form-group">
+                    @Html.LabelFor(m => m.EmpAge, "Age")
+                    @Html.EditorFor(m => m.EmpAge,
+                             new { htmlAttributes = new { @class = "form-control", placeholder = "Enter age" } })
+                    @Html.ValidationMessageFor(m => m.EmpAge, "", new { @class = "emp-validation" })
+                </div>
+
+                <div class="col-md-6 emp-form-group">
+                    @Html.LabelFor(m => m.EmpSalary, "Salary")
+                    @Html.EditorFor(m => m.EmpSalary,
+                             new { htmlAttributes = new { @class = "form-control", placeholder = "Enter salary" } })
+                    @Html.ValidationMessageFor(m => m.EmpSalary, "", new { @class = "emp-validation" })
+                </div>
+
+            </div>
+
+            <div class="emp-form-actions">
+                <input type="submit" value="Update Employee" class="emp-submit" />
+
+                @Html.ActionLink("Back to List", "Index", null,
+                         new { @class = "emp-back" })
+            </div>
+        }
+
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

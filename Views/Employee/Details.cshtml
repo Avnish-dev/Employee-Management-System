@@ -1,0 +1,215 @@
+﻿
+@model EmpCRUD.Models.ListofEmp
+
+@{
+    ViewBag.Title = "Employee Details";
+}
+
+<style>
+    .details-page {
+        max-width: 850px;
+        margin: 25px auto;
+    }
+
+    .details-heading {
+        margin-bottom: 22px;
+    }
+
+        .details-heading h2 {
+            color: #172554;
+            font-size: 27px;
+            font-weight: 700;
+            margin: 0 0 6px;
+        }
+
+        .details-heading p {
+            color: #8491a5;
+            margin: 0;
+        }
+
+    .details-card {
+        background: white;
+        border: 1px solid #e5eaf2;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(15,23,42,.05);
+    }
+
+    .details-top {
+        background: linear-gradient(110deg, #172554, #1e40af);
+        padding: 25px;
+        color: white;
+    }
+
+    .details-avatar {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.17);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .details-top h3 {
+        font-size: 21px;
+        font-weight: 700;
+        margin: 0 0 5px;
+    }
+
+    .details-top p {
+        color: #dbeafe;
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .details-body {
+        padding: 25px;
+    }
+
+    .detail-item {
+        padding: 15px;
+        border: 1px solid #edf0f5;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        background: #fff;
+    }
+
+    .detail-label {
+        color: #8491a5;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 7px;
+    }
+
+    .detail-value {
+        color: #172554;
+        font-size: 16px;
+        font-weight: 600;
+        word-break: break-word;
+    }
+
+    .details-actions {
+        padding: 18px 25px;
+        border-top: 1px solid #edf0f5;
+    }
+
+    .details-edit {
+        background: #2563eb;
+        color: white !important;
+        padding: 10px 20px;
+        border-radius: 7px;
+        text-decoration: none !important;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+        .details-edit:hover {
+            background: #1d4ed8;
+        }
+
+    .details-back {
+        color: #475569;
+        text-decoration: none !important;
+        font-weight: 600;
+        margin-left: 15px;
+    }
+
+        .details-back:hover {
+            color: #2563eb;
+        }
+</style>
+
+<div class="details-page">
+
+    <div class="details-heading">
+        <h2>Employee Details</h2>
+        <p>View complete employee information.</p>
+    </div>
+
+    <div class="details-card">
+
+        <div class="details-top">
+
+            <div class="details-avatar">
+                @(!String.IsNullOrWhiteSpace(Model.EmpName)
+                    ? Model.EmpName.Substring(0, 1).ToUpper()
+                    : "E")
+            </div>
+
+            <h3>@Html.DisplayFor(m => m.EmpName)</h3>
+            <p>Employee ID: #@Html.DisplayFor(m => m.EmpID)</p>
+
+        </div>
+
+        <div class="details-body">
+
+            <div class="row">
+
+                <div class="col-md-6">
+                    <div class="detail-item">
+                        <div class="detail-label">Employee ID</div>
+                        <div class="detail-value">
+                            @Html.DisplayFor(m => m.EmpID)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-item">
+                        <div class="detail-label">Employee Name</div>
+                        <div class="detail-value">
+                            @Html.DisplayFor(m => m.EmpName)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-item">
+                        <div class="detail-label">Address</div>
+                        <div class="detail-value">
+                            @Html.DisplayFor(m => m.EmpAddress)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-item">
+                        <div class="detail-label">Age</div>
+                        <div class="detail-value">
+                            @Html.DisplayFor(m => m.EmpAge)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="detail-item">
+                        <div class="detail-label">Salary</div>
+                        <div class="detail-value">
+                            ₹ @Convert.ToDecimal(Model.EmpSalary).ToString("N2")
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="details-actions">
+
+            @Html.ActionLink("Edit Employee", "Update",
+                     new { id = Model.EmpID },
+                     new { @class = "details-edit" })
+
+            @Html.ActionLink("Back to List", "Index", null,
+                     new { @class = "details-back" })
+
+        </div>
+
+    </div>
+
+</div>
